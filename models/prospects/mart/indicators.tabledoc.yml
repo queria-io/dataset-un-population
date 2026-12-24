@@ -55,7 +55,7 @@ columns:
     description: 千人
   - name: population_growth_rate
     title: 人口増加率
-    description: %
+    description: 単位は %
   - name: doubling_time
     title: 人口が倍になる年数
     description: 年。人口が減る国・年は空
