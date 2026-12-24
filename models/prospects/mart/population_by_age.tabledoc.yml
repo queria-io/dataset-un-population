@@ -1,0 +1,35 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 年齢 5 歳階級・男女別の人口
+description: |-
+  国・地域ごとの、7 月 1 日の年齢 5 歳階級・男女別の人口です。1 行が 1 国・地域の 1 年の 1 年齢階級です。1950〜2023 年は過去の推計、2024〜2100 年は中位推計（Medium）です。単位は千人です。
+primary_key: [location_id, year, age_from]
+sources: [wpp]
+columns:
+  - name: location_id
+    title: 国・地域 ID
+    description: 国連の国・地域の番号。locations の location_id と同じ
+  - name: country_code
+    title: 国コード
+    description: ISO 3166-1 alpha-3 の 3 文字コード。国ではない集計は空
+    dimension: categorical
+  - name: year
+    title: 年
+  - name: age_group
+    title: 年齢階級
+    description: 0-4、5-9 など 5 歳ごと。最後は 100+（100 歳以上）
+    dimension: categorical
+  - name: age_from
+    title: 年齢階級の下限
+    description: 歳
+  - name: population_male
+    title: 男性の人口
+    description: 千人
+  - name: population_female
+    title: 女性の人口
+    description: 千人
+  - name: population
+    title: 人口
+    description: 千人。男女の合計
+  - name: source_url
+    title: 出典 URL
+    description: World Population Prospects のサイト

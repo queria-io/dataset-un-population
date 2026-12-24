@@ -1,0 +1,24 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  # 国連の推計は 2〜3 年ごとに新しい版が出る。定期実行はせず、版を上げる変更のマージで公開する
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: un_population
+      timeout_minutes: 30
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

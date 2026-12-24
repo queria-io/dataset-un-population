@@ -1,0 +1,25 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 国・地域の一覧
+description: |-
+  国連の人口推計が対象にする国・地域です。1 行が 1 国・地域です。国のほか、世界・地域・所得区分・国の集まり（アフリカ連合など）の集計を含みます。
+primary_key: [location_id]
+sources: [wpp]
+columns:
+  - name: location_id
+    title: 国・地域 ID
+    description: 国連の国・地域の番号
+  - name: name
+    title: 名称（英語）
+    dimension: categorical
+  - name: country_code
+    title: 国コード
+    description: ISO 3166-1 alpha-3 の 3 文字コード。国ではない集計は空
+  - name: iso2_code
+    title: 国コード（2 文字）
+  - name: location_type
+    title: 種類（英語）
+    description: 国は Country/Area、世界は World、大陸は Geographic region。国連が種類を付けていない集計は空
+    dimension: categorical
+  - name: parent_id
+    title: 上位の地域の ID
+    description: この国・地域を含む地域の location_id
