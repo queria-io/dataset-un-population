@@ -1,0 +1,42 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: un_population
+title: 国連 世界人口推計
+description: |-
+  国連の世界人口推計（World Population Prospects 2024）です。世界の国・地域の 1950〜2100 年の人口、年齢構成、出生、死亡、平均寿命、国際移動を持ちます。将来の値は中位推計のほか、出生率が低い・高い場合などの推計と予測区間もあります。
+
+  出典は国連経済社会局人口部です。Queria が列の名前を付け直し、表の形を整えています。
+topics:
+  - 国連
+  - 世界人口推計
+  - World Population Prospects
+  - 将来推計人口
+  - 世界の人口
+  - 合計特殊出生率
+  - 平均寿命
+  - 高齢化
+  - 国際比較
+language: ja
+
+licenses:
+  - id: cc-by-3.0-igo
+    title: Creative Commons Attribution 3.0 IGO
+    url: https://creativecommons.org/licenses/by/3.0/igo/
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+
+sources:
+  - id: wpp
+    title: "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024"
+    url: https://population.un.org/wpp/
+
+contributors:
+  - id: undesa
+    title: United Nations, Department of Economic and Social Affairs, Population Division
+    url: https://www.un.org/development/desa/pd/
+    roles: [rightsHolder]
+
+update_frequency: irregular
+schemas:
+  - name: prospects
+    title: 世界人口推計
