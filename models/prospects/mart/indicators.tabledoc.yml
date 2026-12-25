@@ -1,192 +1,436 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 人口の指標
-description: |-
-  国・地域ごとの人口と、出生・死亡・移動の指標です。1 行が 1 国・地域の 1 推計の 1 年です。1950〜2023 年は過去の推計、2024 年からは将来推計です。
+title:
+  ja: 人口の指標
+  en: Population indicators
+description:
+  ja: |-
+    国・地域ごとの人口と、出生・死亡・移動の指標です。1 行が 1 国・地域の 1 推計の 1 年です。1950〜2023 年は過去の推計、2024 年からは将来推計です。
 
-  - 将来推計は、出生率などの前提ごとに variant で分かれます。ふつうは variant が Medium（中位推計）の行を使います。過去の推計（1950〜2023 年）は Medium の行だけにあります
-  - Low・High は出生率が低い・高い場合、Constant fertility は出生率が今のままの場合、Zero migration は国際移動が無い場合です。Lower 80 PI・Upper 80 PI・Lower 95 PI・Upper 95 PI は予測区間の下限と上限です
-  - 人口と、出生・死亡・移動の数の単位は千人です
-  - 国ではない集計（世界、アジア、高所得国など）の行があります。国だけを比べるときは locations の location_type が Country/Area の行に絞ります
-  - 2101 年は 1 月 1 日の人口だけです
-  - 各国の発表と対象の地域が違う国があります。モルドバは沿ドニエストルを含み、パキスタンはアザド・カシミールとギルギット・バルティスタンを含み、モロッコは西サハラを含みません。イスラエルは東エルサレムに住むアラブ系の人を含まず、パレスチナの人口に入れています
+    - 将来推計は、出生率などの前提ごとに variant で分かれます。ふつうは variant が Medium（中位推計）の行を使います。過去の推計（1950〜2023 年）は Medium の行だけにあります
+    - Low・High は出生率が低い・高い場合、Constant fertility は出生率が今のままの場合、Zero migration は国際移動が無い場合です。Lower 80 PI・Upper 80 PI・Lower 95 PI・Upper 95 PI は予測区間の下限と上限です
+    - 人口と、出生・死亡・移動の数の単位は千人です
+    - 国ではない集計（世界、アジア、高所得国など）の行があります。国だけを比べるときは locations の location_type が Country/Area の行に絞ります
+    - 2101 年は 1 月 1 日の人口だけです
+    - 各国の発表と対象の地域が違う国があります。モルドバは沿ドニエストルを含み、パキスタンはアザド・カシミールとギルギット・バルティスタンを含み、モロッコは西サハラを含みません。イスラエルは東エルサレムに住むアラブ系の人を含まず、パレスチナの人口に入れています
+  en: |-
+    Population, birth, death, and migration indicators by country or area. One row is one year of one projection variant for one country or area. 1950 to 2023 are past estimates, and 2024 onward are projections.
+
+    - Projections are separated by variant according to assumptions such as fertility. Normally use the rows where variant is Medium (the medium variant). Past estimates (1950 to 2023) have Medium rows only
+    - Low and High are the cases with low and high fertility, Constant fertility is the case where fertility stays at its current level, and Zero migration is the case with no international migration. Lower 80 PI, Upper 80 PI, Lower 95 PI, and Upper 95 PI are the lower and upper bounds of the prediction intervals
+    - Population and the numbers of births, deaths, and migrants are in thousands
+    - There are rows for aggregates that are not countries (World, Asia, high-income countries, and so on). To compare countries only, filter to rows whose location_type in locations is Country/Area
+    - 2101 has the population on 1 January only
+    - For some countries, the territory covered differs from that in national publications. Moldova includes Transnistria, Pakistan includes Azad Kashmir and Gilgit-Baltistan, and Morocco does not include Western Sahara. Israel does not include the Arab population living in East Jerusalem, which is counted in the population of Palestine
 primary_key: [location_id, variant, year]
 sources: [wpp]
 columns:
   - name: location_id
-    title: 国・地域 ID
-    description: 国連の国・地域の番号。locations の location_id と同じ
+    title:
+      ja: 国・地域 ID
+      en: Location ID
+    description:
+      ja: 国連の国・地域の番号。locations の location_id と同じ
+      en: UN location number. Same as location_id in locations
   - name: country_code
-    title: 国コード
-    description: ISO 3166-1 alpha-3 の 3 文字コード。国ではない集計は空
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。国ではない集計は空
+      en: ISO 3166-1 alpha-3 code (three letters). Empty for aggregates that are not countries
     dimension: categorical
     entity: country
   - name: variant
-    title: 推計の種類（英語）
+    title:
+      ja: 推計の種類（英語）
+      en: Projection variant (in English)
     dimension: categorical
   - name: year
-    title: 年
+    title:
+      ja: 年
+      en: Year
   - name: population_january
-    title: 1 月 1 日の人口
-    description: 千人
+    title:
+      ja: 1 月 1 日の人口
+      en: Total population as of 1 January
+    description:
+      ja: 千人
+      en: Thousands
   - name: population
-    title: 7 月 1 日の人口
-    description: 千人。年の人口としてふつう使う値
+    title:
+      ja: 7 月 1 日の人口
+      en: Total population as of 1 July
+    description:
+      ja: 千人。年の人口としてふつう使う値
+      en: Thousands. The value normally used as the population of the year
   - name: population_male
-    title: 7 月 1 日の男性の人口
-    description: 千人
+    title:
+      ja: 7 月 1 日の男性の人口
+      en: Male population as of 1 July
+    description:
+      ja: 千人
+      en: Thousands
   - name: population_female
-    title: 7 月 1 日の女性の人口
-    description: 千人
+    title:
+      ja: 7 月 1 日の女性の人口
+      en: Female population as of 1 July
+    description:
+      ja: 千人
+      en: Thousands
   - name: population_density
-    title: 人口密度
-    description: 1 平方キロメートルあたりの人数
+    title:
+      ja: 人口密度
+      en: Population density
+    description:
+      ja: 1 平方キロメートルあたりの人数
+      en: Persons per square kilometer
   - name: sex_ratio
-    title: 人口の性比
-    description: 女性 100 人に対する男性の人数
+    title:
+      ja: 人口の性比
+      en: Population sex ratio
+    description:
+      ja: 女性 100 人に対する男性の人数
+      en: Males per 100 females
   - name: median_age
-    title: 年齢の中央値
-    description: 歳
+    title:
+      ja: 年齢の中央値
+      en: Median age
+    description:
+      ja: 歳
+      en: Years
   - name: natural_change
-    title: 自然増減
-    description: 千人。出生数から死亡数を引いた値
+    title:
+      ja: 自然増減
+      en: Natural change
+    description:
+      ja: 千人。出生数から死亡数を引いた値
+      en: Thousands. Births minus deaths
   - name: natural_change_rate
-    title: 自然増減率
-    description: 人口千人あたり
+    title:
+      ja: 自然増減率
+      en: Rate of natural change
+    description:
+      ja: 人口千人あたり
+      en: Per 1,000 population
   - name: population_change
-    title: 人口の増減
-    description: 千人
+    title:
+      ja: 人口の増減
+      en: Population change
+    description:
+      ja: 千人
+      en: Thousands
   - name: population_growth_rate
-    title: 人口増加率
-    description: 単位は %
+    title:
+      ja: 人口増加率
+      en: Population growth rate
+    description:
+      ja: 単位は %
+      en: Unit is %
   - name: doubling_time
-    title: 人口が倍になる年数
-    description: 年。人口が減る国・年は空
+    title:
+      ja: 人口が倍になる年数
+      en: Population doubling time
+    description:
+      ja: 年。人口が減る国・年は空
+      en: Years. Empty for countries and years where the population decreases
   - name: births
-    title: 出生数
-    description: 千人
+    title:
+      ja: 出生数
+      en: Births
+    description:
+      ja: 千人
+      en: Thousands
   - name: births_mother_15_19
-    title: 15〜19 歳の母の出生数
-    description: 千人
+    title:
+      ja: 15〜19 歳の母の出生数
+      en: Births by women aged 15 to 19
+    description:
+      ja: 千人
+      en: Thousands
   - name: crude_birth_rate
-    title: 粗出生率
-    description: 人口千人あたり
+    title:
+      ja: 粗出生率
+      en: Crude birth rate
+    description:
+      ja: 人口千人あたり
+      en: Per 1,000 population
   - name: total_fertility_rate
-    title: 合計特殊出生率
-    description: 女性 1 人あたりの子どもの数
+    title:
+      ja: 合計特殊出生率
+      en: Total fertility rate
+    description:
+      ja: 女性 1 人あたりの子どもの数
+      en: Children per woman
   - name: net_reproduction_rate
-    title: 純再生産率
-    description: 女性 1 人あたりの、母の年齢まで生きる女児の数
+    title:
+      ja: 純再生産率
+      en: Net reproduction rate
+    description:
+      ja: 女性 1 人あたりの、母の年齢まで生きる女児の数
+      en: Surviving daughters per woman, counting daughters who live to the mother's age
   - name: mean_age_childbearing
-    title: 出産時の平均年齢
-    description: 歳
+    title:
+      ja: 出産時の平均年齢
+      en: Mean age at childbearing
+    description:
+      ja: 歳
+      en: Years
   - name: sex_ratio_at_birth
-    title: 出生時の性比
-    description: 女児 100 人に対する男児の人数
+    title:
+      ja: 出生時の性比
+      en: Sex ratio at birth
+    description:
+      ja: 女児 100 人に対する男児の人数
+      en: Male births per 100 female births
   - name: deaths
-    title: 死亡数
-    description: 千人
+    title:
+      ja: 死亡数
+      en: Deaths
+    description:
+      ja: 千人
+      en: Thousands
   - name: deaths_male
-    title: 男性の死亡数
-    description: 千人
+    title:
+      ja: 男性の死亡数
+      en: Male deaths
+    description:
+      ja: 千人
+      en: Thousands
   - name: deaths_female
-    title: 女性の死亡数
-    description: 千人
+    title:
+      ja: 女性の死亡数
+      en: Female deaths
+    description:
+      ja: 千人
+      en: Thousands
   - name: crude_death_rate
-    title: 粗死亡率
-    description: 人口千人あたり
+    title:
+      ja: 粗死亡率
+      en: Crude death rate
+    description:
+      ja: 人口千人あたり
+      en: Per 1,000 population
   - name: life_expectancy
-    title: 平均寿命
-    description: 年
+    title:
+      ja: 平均寿命
+      en: Life expectancy at birth
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_male
-    title: 平均寿命（男性）
-    description: 年
+    title:
+      ja: 平均寿命（男性）
+      en: Life expectancy at birth, male
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_female
-    title: 平均寿命（女性）
-    description: 年
+    title:
+      ja: 平均寿命（女性）
+      en: Life expectancy at birth, female
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_15
-    title: 15 歳の平均余命
-    description: 年
+    title:
+      ja: 15 歳の平均余命
+      en: Life expectancy at age 15
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_15_male
-    title: 15 歳の平均余命（男性）
-    description: 年
+    title:
+      ja: 15 歳の平均余命（男性）
+      en: Life expectancy at age 15, male
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_15_female
-    title: 15 歳の平均余命（女性）
-    description: 年
+    title:
+      ja: 15 歳の平均余命（女性）
+      en: Life expectancy at age 15, female
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_65
-    title: 65 歳の平均余命
-    description: 年
+    title:
+      ja: 65 歳の平均余命
+      en: Life expectancy at age 65
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_65_male
-    title: 65 歳の平均余命（男性）
-    description: 年
+    title:
+      ja: 65 歳の平均余命（男性）
+      en: Life expectancy at age 65, male
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_65_female
-    title: 65 歳の平均余命（女性）
-    description: 年
+    title:
+      ja: 65 歳の平均余命（女性）
+      en: Life expectancy at age 65, female
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_80
-    title: 80 歳の平均余命
-    description: 年
+    title:
+      ja: 80 歳の平均余命
+      en: Life expectancy at age 80
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_80_male
-    title: 80 歳の平均余命（男性）
-    description: 年
+    title:
+      ja: 80 歳の平均余命（男性）
+      en: Life expectancy at age 80, male
+    description:
+      ja: 年
+      en: Years
   - name: life_expectancy_at_80_female
-    title: 80 歳の平均余命（女性）
-    description: 年
+    title:
+      ja: 80 歳の平均余命（女性）
+      en: Life expectancy at age 80, female
+    description:
+      ja: 年
+      en: Years
   - name: infant_deaths
-    title: 乳児死亡数
-    description: 千人。1 歳未満
+    title:
+      ja: 乳児死亡数
+      en: Infant deaths
+    description:
+      ja: 千人。1 歳未満
+      en: Thousands. Under age 1
   - name: infant_mortality_rate
-    title: 乳児死亡率
-    description: 出生千人あたり
+    title:
+      ja: 乳児死亡率
+      en: Infant mortality rate
+    description:
+      ja: 出生千人あたり
+      en: Per 1,000 live births
   - name: births_surviving_to_1
-    title: 1 歳まで生きた出生数
-    description: 千人
+    title:
+      ja: 1 歳まで生きた出生数
+      en: Live births surviving to age 1
+    description:
+      ja: 千人
+      en: Thousands
   - name: under_5_deaths
-    title: 5 歳未満の死亡数
-    description: 千人
+    title:
+      ja: 5 歳未満の死亡数
+      en: Under-five deaths
+    description:
+      ja: 千人
+      en: Thousands
   - name: under_5_mortality_rate
-    title: 5 歳未満の死亡率
-    description: 出生千人あたり
+    title:
+      ja: 5 歳未満の死亡率
+      en: Under-five mortality rate
+    description:
+      ja: 出生千人あたり
+      en: Per 1,000 live births
   - name: mortality_0_40
-    title: 出生から 40 歳までに死亡する確率
-    description: 出生千人あたり
+    title:
+      ja: 出生から 40 歳までに死亡する確率
+      en: Probability of dying between birth and age 40
+    description:
+      ja: 出生千人あたり
+      en: Per 1,000 live births
   - name: mortality_0_40_male
-    title: 出生から 40 歳までに死亡する確率（男性）
-    description: 出生千人あたり
+    title:
+      ja: 出生から 40 歳までに死亡する確率（男性）
+      en: Probability of dying between birth and age 40, male
+    description:
+      ja: 出生千人あたり
+      en: Per 1,000 live births
   - name: mortality_0_40_female
-    title: 出生から 40 歳までに死亡する確率（女性）
-    description: 出生千人あたり
+    title:
+      ja: 出生から 40 歳までに死亡する確率（女性）
+      en: Probability of dying between birth and age 40, female
+    description:
+      ja: 出生千人あたり
+      en: Per 1,000 live births
   - name: mortality_0_60
-    title: 出生から 60 歳までに死亡する確率
-    description: 出生千人あたり
+    title:
+      ja: 出生から 60 歳までに死亡する確率
+      en: Probability of dying between birth and age 60
+    description:
+      ja: 出生千人あたり
+      en: Per 1,000 live births
   - name: mortality_0_60_male
-    title: 出生から 60 歳までに死亡する確率（男性）
-    description: 出生千人あたり
+    title:
+      ja: 出生から 60 歳までに死亡する確率（男性）
+      en: Probability of dying between birth and age 60, male
+    description:
+      ja: 出生千人あたり
+      en: Per 1,000 live births
   - name: mortality_0_60_female
-    title: 出生から 60 歳までに死亡する確率（女性）
-    description: 出生千人あたり
+    title:
+      ja: 出生から 60 歳までに死亡する確率（女性）
+      en: Probability of dying between birth and age 60, female
+    description:
+      ja: 出生千人あたり
+      en: Per 1,000 live births
   - name: mortality_15_50
-    title: 15 歳から 50 歳までに死亡する確率
-    description: 15 歳まで生きた千人あたり
+    title:
+      ja: 15 歳から 50 歳までに死亡する確率
+      en: Probability of dying between ages 15 and 50
+    description:
+      ja: 15 歳まで生きた千人あたり
+      en: Per 1,000 persons surviving to age 15
   - name: mortality_15_50_male
-    title: 15 歳から 50 歳までに死亡する確率（男性）
-    description: 15 歳まで生きた千人あたり
+    title:
+      ja: 15 歳から 50 歳までに死亡する確率（男性）
+      en: Probability of dying between ages 15 and 50, male
+    description:
+      ja: 15 歳まで生きた千人あたり
+      en: Per 1,000 persons surviving to age 15
   - name: mortality_15_50_female
-    title: 15 歳から 50 歳までに死亡する確率（女性）
-    description: 15 歳まで生きた千人あたり
+    title:
+      ja: 15 歳から 50 歳までに死亡する確率（女性）
+      en: Probability of dying between ages 15 and 50, female
+    description:
+      ja: 15 歳まで生きた千人あたり
+      en: Per 1,000 persons surviving to age 15
   - name: mortality_15_60
-    title: 15 歳から 60 歳までに死亡する確率
-    description: 15 歳まで生きた千人あたり
+    title:
+      ja: 15 歳から 60 歳までに死亡する確率
+      en: Probability of dying between ages 15 and 60
+    description:
+      ja: 15 歳まで生きた千人あたり
+      en: Per 1,000 persons surviving to age 15
   - name: mortality_15_60_male
-    title: 15 歳から 60 歳までに死亡する確率（男性）
-    description: 15 歳まで生きた千人あたり
+    title:
+      ja: 15 歳から 60 歳までに死亡する確率（男性）
+      en: Probability of dying between ages 15 and 60, male
+    description:
+      ja: 15 歳まで生きた千人あたり
+      en: Per 1,000 persons surviving to age 15
   - name: mortality_15_60_female
-    title: 15 歳から 60 歳までに死亡する確率（女性）
-    description: 15 歳まで生きた千人あたり
+    title:
+      ja: 15 歳から 60 歳までに死亡する確率（女性）
+      en: Probability of dying between ages 15 and 60, female
+    description:
+      ja: 15 歳まで生きた千人あたり
+      en: Per 1,000 persons surviving to age 15
   - name: net_migration
-    title: 純移動数
-    description: 千人。流入から流出を引いた値
+    title:
+      ja: 純移動数
+      en: Net number of migrants
+    description:
+      ja: 千人。流入から流出を引いた値
+      en: Thousands. Immigrants minus emigrants
   - name: net_migration_rate
-    title: 純移動率
-    description: 人口千人あたり
+    title:
+      ja: 純移動率
+      en: Net migration rate
+    description:
+      ja: 人口千人あたり
+      en: Per 1,000 population
   - name: source_url
-    title: 出典 URL
-    description: World Population Prospects のサイト
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: World Population Prospects のサイト
+      en: Website of World Population Prospects
