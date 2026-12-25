@@ -12,6 +12,7 @@ description:
     - 国ではない集計（世界、アジア、高所得国など）の行があります。国だけを比べるときは locations の location_type が Country/Area の行に絞ります
     - 2101 年は 1 月 1 日の人口だけです
     - 各国の発表と対象の地域が違う国があります。モルドバは沿ドニエストルを含み、パキスタンはアザド・カシミールとギルギット・バルティスタンを含み、モロッコは西サハラを含みません。イスラエルは東エルサレムに住むアラブ系の人を含まず、パレスチナの人口に入れています
+    - トーゴの Medium は、国連が 2026 年 1 月に改定した値です（2024 年は 952 万人から 841 万人に下がりました）。ほかの variant と、世界・アフリカなどの集計は改定前のままです
   en: |-
     Population, birth, death, and migration indicators by country or area. One row is one year of one projection variant for one country or area. 1950 to 2023 are past estimates, and 2024 onward are projections.
 
@@ -21,6 +22,7 @@ description:
     - There are rows for aggregates that are not countries (World, Asia, high-income countries, and so on). To compare countries only, filter to rows whose location_type in locations is Country/Area
     - 2101 has the population on 1 January only
     - For some countries, the territory covered differs from that in national publications. Moldova includes Transnistria, Pakistan includes Azad Kashmir and Gilgit-Baltistan, and Morocco does not include Western Sahara. Israel does not include the Arab population living in East Jerusalem, which is counted in the population of Palestine
+    - Medium rows for Togo are the figures the United Nations revised in January 2026 (the 2024 population went from 9.52 million to 8.41 million). Other variants and aggregates such as World and Africa are still the figures before the revision
 primary_key: [location_id, variant, year]
 sources: [wpp]
 columns:
