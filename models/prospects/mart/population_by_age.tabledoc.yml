@@ -1,36 +1,75 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 年齢 5 歳階級・男女別の人口
-description: |-
-  国・地域ごとの、7 月 1 日の年齢 5 歳階級・男女別の人口です。1 行が 1 国・地域の 1 年の 1 年齢階級です。1950〜2023 年は過去の推計、2024〜2100 年は中位推計（Medium）です。単位は千人です。
+title:
+  ja: 年齢 5 歳階級・男女別の人口
+  en: Population by five-year age group and sex
+description:
+  ja: |-
+    国・地域ごとの、7 月 1 日の年齢 5 歳階級・男女別の人口です。1 行が 1 国・地域の 1 年の 1 年齢階級です。1950〜2023 年は過去の推計、2024〜2100 年は中位推計（Medium）です。単位は千人です。
+  en: |-
+    Population as of 1 July by five-year age group and sex, by country or area. One row is one age group in one year for one country or area. 1950 to 2023 are past estimates, and 2024 to 2100 are the medium variant (Medium). The unit is thousands.
 primary_key: [location_id, year, age_from]
 sources: [wpp]
 columns:
   - name: location_id
-    title: 国・地域 ID
-    description: 国連の国・地域の番号。locations の location_id と同じ
+    title:
+      ja: 国・地域 ID
+      en: Location ID
+    description:
+      ja: 国連の国・地域の番号。locations の location_id と同じ
+      en: UN location number. Same as location_id in locations
   - name: country_code
-    title: 国コード
-    description: ISO 3166-1 alpha-3 の 3 文字コード。国ではない集計は空
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。国ではない集計は空
+      en: ISO 3166-1 alpha-3 code (three letters). Empty for aggregates that are not countries
     dimension: categorical
     entity: country
   - name: year
-    title: 年
+    title:
+      ja: 年
+      en: Year
   - name: age_group
-    title: 年齢階級
-    description: 0-4、5-9 など 5 歳ごと。最後は 100+（100 歳以上）
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 0-4、5-9 など 5 歳ごと。最後は 100+（100 歳以上）
+      en: Five-year groups such as 0-4 and 5-9. The last group is 100+ (age 100 and over)
     dimension: categorical
   - name: age_from
-    title: 年齢階級の下限
-    description: 歳
+    title:
+      ja: 年齢階級の下限
+      en: Lower bound of age group
+    description:
+      ja: 歳
+      en: Years
   - name: population_male
-    title: 男性の人口
-    description: 千人
+    title:
+      ja: 男性の人口
+      en: Male population
+    description:
+      ja: 千人
+      en: Thousands
   - name: population_female
-    title: 女性の人口
-    description: 千人
+    title:
+      ja: 女性の人口
+      en: Female population
+    description:
+      ja: 千人
+      en: Thousands
   - name: population
-    title: 人口
-    description: 千人。男女の合計
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 千人。男女の合計
+      en: Thousands. Total of males and females
   - name: source_url
-    title: 出典 URL
-    description: World Population Prospects のサイト
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: World Population Prospects のサイト
+      en: Website of World Population Prospects
