@@ -12,6 +12,7 @@ columns:
     title: 国コード
     description: ISO 3166-1 alpha-3 の 3 文字コード。国ではない集計は空
     dimension: categorical
+    entity: country
   - name: year
     title: 年
   - name: age_group

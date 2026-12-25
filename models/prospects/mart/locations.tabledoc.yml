@@ -14,8 +14,11 @@ columns:
   - name: country_code
     title: 国コード
     description: ISO 3166-1 alpha-3 の 3 文字コード。国ではない集計は空
+    entity: country
   - name: iso2_code
     title: 国コード（2 文字）
+    description: ISO 3166-1 alpha-2 の 2 文字コード。国ではない集計は空
+    entity: country
   - name: location_type
     title: 種類（英語）
     description: 国は Country/Area、世界は World、大陸は Geographic region。国連が種類を付けていない集計は空
