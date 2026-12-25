@@ -8,3 +8,5 @@ select
     cast(PopFemale as double) as population_female,
     cast(PopTotal as double) as population
 from {{ ref('raw_population_by_age') }}
+-- 改定のファイルにある国は、改定のファイルの行だけを使う
+qualify source_file like '%/_Update.csv' escape '/' = bool_or(source_file like '%/_Update.csv' escape '/') over (partition by LocID)

@@ -21,6 +21,13 @@ WITH published (label, source_url, expected, actual) AS (
         123753.041,
         (SELECT sum(population) FROM {{ ref('population_by_age') }}
             WHERE country_code = 'JPN' AND year = 2024)
+    ),
+    (
+        'WPP 2024 改定（2026年1月）トーゴの総人口 2024年（千人）',
+        'https://population.un.org/wpp/assets/Files/WPP2024_Release-Note-rev1.pdf',
+        8406.558,
+        (SELECT population FROM {{ ref('indicators') }}
+            WHERE country_code = 'TGO' AND variant = 'Medium' AND year = 2024)
     )
 )
 

@@ -58,3 +58,5 @@ select
     cast(NetMigrations as double) as net_migration,
     cast(CNMR as double) as net_migration_rate
 from {{ ref('raw_indicators') }}
+-- 改定のファイルにある国は、改定のファイルの行だけを使う
+qualify source_file like '%/_Update.csv' escape '/' = bool_or(source_file like '%/_Update.csv' escape '/') over (partition by LocID, Variant)

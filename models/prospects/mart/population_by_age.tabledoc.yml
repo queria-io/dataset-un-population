@@ -4,9 +4,9 @@ title:
   en: Population by five-year age group and sex
 description:
   ja: |-
-    国・地域ごとの、7 月 1 日の年齢 5 歳階級・男女別の人口です。1 行が 1 国・地域の 1 年の 1 年齢階級です。1950〜2023 年は過去の推計、2024〜2100 年は中位推計（Medium）です。単位は千人です。
+    国・地域ごとの、7 月 1 日の年齢 5 歳階級・男女別の人口です。1 行が 1 国・地域の 1 年の 1 年齢階級です。1950〜2023 年は過去の推計、2024〜2100 年は中位推計（Medium）です。単位は千人です。トーゴは、国連が 2026 年 1 月に改定した値です。
   en: |-
-    Population as of 1 July by five-year age group and sex, by country or area. One row is one age group in one year for one country or area. 1950 to 2023 are past estimates, and 2024 to 2100 are the medium variant (Medium). The unit is thousands.
+    Population as of 1 July by five-year age group and sex, by country or area. One row is one age group in one year for one country or area. 1950 to 2023 are past estimates, and 2024 to 2100 are the medium variant (Medium). The unit is thousands. Togo has the figures the United Nations revised in January 2026.
 primary_key: [location_id, year, age_from]
 sources: [wpp]
 columns:
