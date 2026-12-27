@@ -1,5 +1,6 @@
 select
     cast(LocID as integer) as location_id,
+    ISO3_code as iso3_code,
     ISO3_code as country_code,
     cast(Time as integer) as year,
     AgeGrp as age_group,

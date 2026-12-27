@@ -32,10 +32,10 @@
 日本・インド・ナイジェリアの将来人口（中位推計、千人）:
 
 ```sql
-SELECT country_code, year, population
+SELECT iso3_code, year, population
 FROM un_population.prospects.indicators
-WHERE variant = 'Medium' AND country_code IN ('JPN', 'IND', 'NGA') AND year BETWEEN 2024 AND 2100
-ORDER BY country_code, year;
+WHERE variant = 'Medium' AND iso3_code IN ('JPN', 'IND', 'NGA') AND year BETWEEN 2024 AND 2100
+ORDER BY iso3_code, year;
 ```
 
 日本の 65 歳以上の割合:
@@ -43,7 +43,7 @@ ORDER BY country_code, year;
 ```sql
 SELECT year, sum(population) FILTER (WHERE age_from >= 65) / sum(population) AS share_65_and_over
 FROM un_population.prospects.population_by_age
-WHERE country_code = 'JPN'
+WHERE iso3_code = 'JPN'
 GROUP BY year
 ORDER BY year;
 ```
