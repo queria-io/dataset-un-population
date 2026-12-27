@@ -13,15 +13,25 @@ description:
 
     The source is the Population Division of the United Nations Department of Economic and Social Affairs. Queria renamed the columns and arranged the shape of the tables.
 topics:
-  - 国連
-  - 世界人口推計
-  - World Population Prospects
-  - 将来推計人口
-  - 世界の人口
-  - 合計特殊出生率
-  - 平均寿命
-  - 高齢化
-  - 国際比較
+  ja:
+    - 国連
+    - 世界人口推計
+    - World Population Prospects
+    - 将来推計人口
+    - 世界の人口
+    - 合計特殊出生率
+    - 平均寿命
+    - 高齢化
+    - 国際比較
+  en:
+    - United Nations
+    - World Population Prospects
+    - population projections
+    - world population
+    - total fertility rate
+    - life expectancy
+    - population aging
+    - international comparison
 language: ja
 spatial_coverage: ["001"]
 
