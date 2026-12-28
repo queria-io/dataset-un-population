@@ -1,7 +1,6 @@
 select
     cast(LocID as integer) as location_id,
     ISO3_code as iso3_code,
-    ISO3_code as country_code,
     Variant as variant,
     cast(Time as integer) as year,
     cast(TPopulation1Jan as double) as population_january,
