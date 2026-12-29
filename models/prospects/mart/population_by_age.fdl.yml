@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: prospects.population_by_age
 title:
   ja: 年齢 5 歳階級・男女別の人口
   en: Population by five-year age group and sex
